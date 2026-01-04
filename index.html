@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <h1 class="text-center"> TODOS APPLICATION </h1>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+        <input id="ip" size="33" type="text" placeholder="enter the task you want to complete">
+        <button class="btn btn-primary" onclick="addtask()"> add </button>
+    </div>
+    <div 
+    id="parent" class="d-flex flex-column justify-content-center align-items-center gap-2 mt-2">
+
+    </div>
+    <script>
+        console.log("js is runing");
+        let todo = [
+            {
+                title : "wakeup at 6am",
+                completed : true,
+            },
+            {
+                title : "do exercise 6:30 am",
+                completed : false,
+            },
+        ];
+        let todop= document.getElementById("parent");
+        let ip=document.getElementById("ip");
+        function showtodo(){
+            todop.innerHTML='';
+            todo.forEach((element,index) => {
+                todop.innerHTML=todop.innerHTML+`
+                <div>
+                    <input type="checkbox" onclick="check(${index})" ${element.completed ? "checked": "null"}/>
+                    <span class="${element.completed ? 'text-decoration-line-through': 'null'}">${element.title}</span>
+                    <button class="btn btn-warning"onclick="ed(${index})">edit</button>
+                    <button class="btn btn-danger" onclick="del(${index})">delete</button>
+                </div>`;
+            });
+        }
+        function check(index){
+            todo[index].completed=!todo[index].completed
+            showtodo()
+        }
+        function addtask(){
+            todo.push({
+                title : ip.value
+            });
+            showtodo();
+            console.log(todo,'task added');
+            
+            
+        }
+        function del(index){
+            todo.splice(index,1);
+            showtodo()
+        }
+        function ed(index){
+            let update=prompt('enter new title');
+            todo[index].title=update;
+            showtodo()
+            
+        }
+        showtodo();
+        console.log(todop,'parent');
+        
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
